@@ -13,6 +13,7 @@ namespace Infrangible\CatalogAssignment\Model;
 use Infrangible\Core\Helper\Attribute;
 use Infrangible\Core\Helper\Database;
 use Infrangible\Core\Helper\Product as ProductHelper;
+use InvalidArgumentException;
 use Magento\Catalog\Model\Product;
 use Magento\Eav\Model\Entity\Attribute\AbstractAttribute;
 use Magento\Framework\Exception\LocalizedException;
@@ -44,7 +45,8 @@ class MatchingProducts
      * @param Rule $rule
      *
      * @return int[]
-     * @throws LocalizedException if the rule has no conditions or one of its attributes does not exist
+     * @throws InvalidArgumentException if the rule has no conditions or an unknown one
+     * @throws LocalizedException if one of the attributes does not exist
      */
     public function getProductIds(Rule $rule): array
     {
@@ -52,7 +54,7 @@ class MatchingProducts
 
         // without conditions, every product would be assigned
         if ($conditions === []) {
-            throw new LocalizedException(__('The rule has no conditions'));
+            throw new InvalidArgumentException('The rule has no conditions');
         }
 
         $attributes = [];
