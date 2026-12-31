@@ -1,0 +1,41 @@
+{
+    "infrangible_catalog_assignment_rule": {
+        "column": {
+            "rule_id": true,
+            "name": true,
+            "category_ids": true,
+            "store_id": true,
+            "with_parents": true,
+            "active": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "infrangible_catalog_assignment_condition": {
+        "column": {
+            "condition_id": true,
+            "rule_id": true,
+            "attribute_id": true,
+            "operator": true,
+            "value": true,
+            "custom_condition": true
+        },
+        "index": {
+            "INFRANGIBLE_CATALOG_ASSIGNMENT_CONDITION_RULE_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "INFRANGIBLE_CAT_ASSIGNMENT_CONDITION_RULE_ID_RULE_RULE_ID": true
+        }
+    },
+    "infrangible_catalog_assignment_product": {
+        "column": {
+            "category_id": true,
+            "product_id": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

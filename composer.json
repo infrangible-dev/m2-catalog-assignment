@@ -1,0 +1,55 @@
+{
+    "name": "infrangible/m2-catalog-assignment",
+    "description": "Assigns products to categories automatically by rules with product attributes, for example a sale category with all current special prices.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "Magento",
+        "Magento 2",
+        "Adobe Commerce",
+        "Automatic categories",
+        "Smart categories",
+        "Dynamic categories",
+        "Category rules",
+        "Sale category"
+    ],
+    "homepage": "https://www.infrangible.dev/modules/catalog-assignment",
+    "authors": [
+        {
+            "name": "Andreas Knollmann",
+            "email": "a.knollmann@seak.dev",
+            "homepage": "https://www.seak.dev",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-mbstring": "*",
+        "fewedev/base": "~2.4.3",
+        "infrangible/m2-backend-widget": "~4.0.10",
+        "infrangible/m2-core": "~5.0.14",
+        "infrangible/m2-foundation": "~3.0.3",
+        "infrangible/m2-simple-mail": "~2.0.0",
+        "infrangible/m2-task": "~3.0.0",
+        "magento/framework": "~103.0.6",
+        "magento/module-backend": "~102.0.6",
+        "magento/module-catalog": "~104.0.6",
+        "magento/module-catalog-rule": "~101.2.6",
+        "magento/module-config": "~101.2.6",
+        "magento/module-eav": "~102.1.6",
+        "magento/module-store": "~101.1.6",
+        "psr/log": "~2.0.0||~3.0.0"
+    },
+    "autoload": {
+        "files": [
+            "src/registration.php"
+        ],
+        "psr-4": {
+            "Infrangible\\CatalogAssignment\\": "src"
+        }
+    },
+    "require-dev": {
+        "infrangible/phpstan-magento": "~1.2.0"
+    }
+}
