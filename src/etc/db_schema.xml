@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="infrangible_catalog_assignment_rule" resource="default" engine="innodb" comment="Rules of Category Assignment">
+        <column xsi:type="int" name="rule_id" unsigned="true" nullable="false" identity="true" comment="Rule ID"/>
+        <column xsi:type="varchar" name="name" length="255" nullable="false" comment="Name"/>
+        <column xsi:type="text" name="category_ids" nullable="false" comment="Category IDs"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store View of the Checked Values"/>
+        <column xsi:type="boolean" name="with_parents" nullable="false" default="0" comment="Assign Configurable Products of Variants"/>
+        <column xsi:type="boolean" name="active" nullable="false" default="0" comment="Active"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="rule_id"/>
+        </constraint>
+    </table>
+    <table name="infrangible_catalog_assignment_condition" resource="default" engine="innodb" comment="Conditions of Category Assignment">
+        <column xsi:type="int" name="condition_id" unsigned="true" nullable="false" identity="true" comment="Condition ID"/>
+        <column xsi:type="int" name="rule_id" unsigned="true" nullable="false" comment="Rule ID"/>
+        <column xsi:type="smallint" name="attribute_id" unsigned="true" nullable="true" comment="Attribute ID"/>
+        <column xsi:type="varchar" name="operator" length="10" nullable="true" comment="Operator"/>
+        <column xsi:type="text" name="value" nullable="true" comment="Value"/>
+        <column xsi:type="varchar" name="custom_condition" length="50" nullable="true" comment="Special Condition"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="condition_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="INFRANGIBLE_CAT_ASSIGNMENT_CONDITION_RULE_ID_RULE_RULE_ID" table="infrangible_catalog_assignment_condition" column="rule_id" referenceTable="infrangible_catalog_assignment_rule" referenceColumn="rule_id" onDelete="CASCADE"/>
+        <index referenceId="INFRANGIBLE_CATALOG_ASSIGNMENT_CONDITION_RULE_ID" indexType="btree">
+            <column name="rule_id"/>
+        </index>
+    </table>
+    <table name="infrangible_catalog_assignment_product" resource="default" engine="innodb" comment="Products Assigned to Categories by Rules">
+        <column xsi:type="int" name="category_id" unsigned="true" nullable="false" comment="Category ID"/>
+        <column xsi:type="int" name="product_id" unsigned="true" nullable="false" comment="Product ID"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="category_id"/>
+            <column name="product_id"/>
+        </constraint>
+    </table>
+</schema>
