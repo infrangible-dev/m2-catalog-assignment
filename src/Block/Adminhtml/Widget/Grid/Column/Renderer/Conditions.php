@@ -58,17 +58,16 @@ class Conditions extends AbstractRenderer
             return '';
         }
 
-        $links = [];
-
-        foreach ($row->getConditions()->getItems() as $condition) {
-            $links[] = sprintf(
+        $links = array_map(
+            fn (Condition $condition): string => sprintf(
                 '<a href="%s">%s</a>',
                 $this->_escaper->escapeUrl(
                     $this->getUrl('*/condition/edit', ['rule_id' => $row->getId(), 'id' => $condition->getId()])
                 ),
                 $this->_escaper->escapeHtml($this->getConditionText($condition))
-            );
-        }
+            ),
+            $row->getConditions()->getItems()
+        );
 
         return sprintf(
             '<div style="float: right;">&raquo; <a href="%s">%s</a></div><div>%s</div>',
