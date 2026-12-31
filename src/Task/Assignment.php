@@ -22,6 +22,7 @@ use Infrangible\Task\Helper\Data as TaskHelper;
 use Infrangible\Task\Model\ResourceModel\RunFactory as RunResourceFactory;
 use Infrangible\Task\Model\RunFactory;
 use Infrangible\Task\Task\Base;
+use InvalidArgumentException;
 use Magento\Framework\App\Filesystem\DirectoryList;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Filesystem\Driver\File;
@@ -116,7 +117,7 @@ class Assignment extends Base
         foreach ($rules->getItems() as $rule) {
             try {
                 $productIds = $this->matchingProducts->getProductIds($rule);
-            } catch (LocalizedException $exception) {
+            } catch (InvalidArgumentException | LocalizedException $exception) {
                 $this->logging->error(
                     sprintf(
                         'The categories of the rule: %s are not changed because: %s',

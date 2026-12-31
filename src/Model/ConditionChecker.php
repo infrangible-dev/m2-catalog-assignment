@@ -13,9 +13,9 @@ namespace Infrangible\CatalogAssignment\Model;
 use FeWeDev\Base\Variables;
 use Infrangible\CatalogAssignment\Model\Config\Source\Custom;
 use Infrangible\Core\Model\ValueMatcher;
+use InvalidArgumentException;
 use Magento\Catalog\Model\Product;
 use Magento\Eav\Model\Entity\Attribute\AbstractAttribute;
-use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 
 /**
@@ -41,14 +41,14 @@ class ConditionChecker
      * @param string $customCondition
      *
      * @return string[]
-     * @throws LocalizedException
+     * @throws InvalidArgumentException
      */
     public function getAttributeCodes(string $customCondition): array
     {
         return match ($customCondition) {
             Custom::SPECIAL_PRICE => ['price', 'special_price', 'special_from_date', 'special_to_date'],
             Custom::NEW_PRODUCT   => ['news_from_date', 'news_to_date'],
-            default               => throw new LocalizedException(__('Unknown condition: %1', $customCondition))
+            default               => throw new InvalidArgumentException('Unknown condition: ' . $customCondition)
         };
     }
 
