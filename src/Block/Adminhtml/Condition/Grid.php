@@ -10,10 +10,10 @@ declare(strict_types=1);
 
 namespace Infrangible\CatalogAssignment\Block\Adminhtml\Condition;
 
+use Exception;
 use Infrangible\CatalogAssignment\Model\Config\Source\Custom;
 use Infrangible\CatalogAssignment\Model\ResourceModel\Condition\Collection;
 use Magento\Framework\Data\Collection\AbstractDb;
-use Magento\Framework\Exception\LocalizedException;
 
 /**
  * Grid of the conditions of a rule.
@@ -38,7 +38,7 @@ class Grid extends \Infrangible\BackendWidget\Block\Grid
      * Adds the columns.
      *
      * @return void
-     * @throws LocalizedException
+     * @throws Exception
      */
     protected function prepareFields(): void
     {

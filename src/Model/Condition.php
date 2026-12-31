@@ -1,4 +1,4 @@
-<?php
+<?php /** @noinspection PhpDeprecationInspection The constructor of Magento's models needs the registry. */
 
 declare(strict_types=1);
 
@@ -44,6 +44,8 @@ class Condition extends AbstractModel
      * @param array $data
      *
      * @phpstan-param array<string, mixed> $data
+     *
+     * @throws LocalizedException
      */
     public function __construct(
         Context $context,
