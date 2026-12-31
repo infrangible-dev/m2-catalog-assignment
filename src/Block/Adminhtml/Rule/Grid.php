@@ -10,6 +10,7 @@ declare(strict_types=1);
 
 namespace Infrangible\CatalogAssignment\Block\Adminhtml\Rule;
 
+use Exception;
 use Infrangible\CatalogAssignment\Block\Adminhtml\Widget\Grid\Column\Renderer\Conditions;
 use Magento\Framework\Data\Collection\AbstractDb;
 
@@ -34,6 +35,7 @@ class Grid extends \Infrangible\BackendWidget\Block\Grid
      * Adds the columns.
      *
      * @return void
+     * @throws Exception
      */
     protected function prepareFields(): void
     {

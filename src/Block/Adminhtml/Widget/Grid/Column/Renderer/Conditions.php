@@ -60,7 +60,7 @@ class Conditions extends AbstractRenderer
 
         $links = [];
 
-        foreach ($row->getConditions() as $condition) {
+        foreach ($row->getConditions()->getItems() as $condition) {
             $links[] = sprintf(
                 '<a href="%s">%s</a>',
                 $this->_escaper->escapeUrl(
