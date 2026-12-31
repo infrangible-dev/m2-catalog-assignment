@@ -92,9 +92,11 @@ class ConditionCheckerTest extends TestCase
      * Checks a special condition.
      *
      * @param string $customCondition
-     * @param array<string, string> $values
+     * @param array $values
      * @param bool $isInInterval
      * @param string $typeId
+     *
+     * @phpstan-param array<string, string> $values
      *
      * @return bool
      */
@@ -129,8 +131,10 @@ class ConditionCheckerTest extends TestCase
     /**
      * Creates a product.
      *
-     * @param array<string, string> $values
+     * @param array $values
      * @param string $typeId
+     *
+     * @phpstan-param array<string, string> $values
      *
      * @return Product
      */
